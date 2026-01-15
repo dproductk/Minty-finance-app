@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+    --primary: 145 63% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 145 63% 95%;
+    --accent-foreground: 145 63% 32%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 145 63% 42%;
+    --radius: 1rem;
+    
+    /* Custom gradient colors - Thermomatic style */
+    --gradient-purple-deep: 280 80% 25%;
+    --gradient-purple: 280 85% 50%;
+    --gradient-pink: 330 85% 55%;
+    --gradient-orange: 25 100% 55%;
+    --gradient-yellow: 45 100% 60%;
+    --gradient-blue: 240 80% 45%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 145 63% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 145 63% 20%;
+    --accent-foreground: 145 63% 80%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 145 63% 50%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Hero text gradient - mint/teal */
+.gradient-hero-text {
+  background: linear-gradient(135deg, hsl(160 70% 50%) 0%, hsl(175 70% 45%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Thermomatic style gradients - deep purple/orange/pink */
+.gradient-purple-orange {
+  background: linear-gradient(135deg, hsl(280 80% 25%) 0%, hsl(280 85% 50%) 30%, hsl(25 100% 55%) 70%, hsl(45 100% 60%) 100%);
+}
+
+.gradient-purple-pink {
+  background: linear-gradient(135deg, hsl(280 80% 25%) 0%, hsl(280 85% 50%) 40%, hsl(330 85% 55%) 100%);
+}
+
+.gradient-blue-purple {
+  background: linear-gradient(135deg, hsl(240 80% 20%) 0%, hsl(260 85% 45%) 50%, hsl(280 85% 50%) 100%);
+}
+
+.gradient-orange-yellow {
+  background: linear-gradient(135deg, hsl(330 85% 55%) 0%, hsl(25 100% 55%) 50%, hsl(45 100% 60%) 100%);
+}
+
+.gradient-deep-purple {
+  background: linear-gradient(135deg, hsl(280 80% 15%) 0%, hsl(280 85% 40%) 50%, hsl(330 85% 50%) 100%);
+}
+
+/* Gradient for mint branding */
+.gradient-mint {
+  background: linear-gradient(135deg, hsl(160 70% 50%) 0%, hsl(175 70% 45%) 100%);
+}
+
+/* Decorative blobs */
+.gradient-blob-1 {
+  background: linear-gradient(135deg, hsl(280 85% 50%) 0%, hsl(330 85% 55%) 100%);
+}
+
+.gradient-blob-2 {
+  background: linear-gradient(135deg, hsl(25 100% 55%) 0%, hsl(45 100% 60%) 100%);
+}
+
+/* Float animation for UI cards */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(-1deg);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.animate-float-slow {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: 2s;
+}
